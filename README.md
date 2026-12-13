@@ -27,4 +27,4 @@ python -m http.server 5500
 - No backend, database, forms, cookies or analytics. Fonts (`assets/fonts`, OFL) and GSAP/Lenis (`assets/vendor`) are self-hosted, so the page makes no third-party requests.
 - Security headers (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) live in `vercel.json` and, for Netlify/Cloudflare Pages, in `_headers`. If you add a third-party script, font or embed, extend the CSP there.
 
-Website by [A&V Web Studio](https://avstudio.site)
+Designed and developed by [Avision Digital](https://avisiondigital.com)

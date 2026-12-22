@@ -10,9 +10,13 @@ const CONFIG = {
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-gsap.registerPlugin(ScrollTrigger);
-// Phones: the address bar showing/hiding resizes the viewport; don't re-measure every trigger for that.
-ScrollTrigger.config({ ignoreMobileResize: true });
+// If the animation libraries fail to load, the page still has to open (see boot)
+const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+if (hasGsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  // Phones: the address bar showing/hiding resizes the viewport; don't re-measure every trigger for that.
+  ScrollTrigger.config({ ignoreMobileResize: true });
+}
 const isPhone = window.matchMedia("(max-width: 640px)").matches;
 
 /* ---------- Contact links ---------- */
@@ -259,11 +263,17 @@ function setupSplitHeadings() {
 /* ---------- Reveals ---------- */
 function setupReveals() {
   if (reduceMotion) return;
-  gsap.set(".reveal", { y: isPhone ? 24 : 50, autoAlpha: 0 });
+  // opacity, not autoAlpha: hidden-by-visibility elements can't take keyboard focus, so Tab would skip them
+  gsap.set(".reveal", { y: isPhone ? 24 : 50, opacity: 0 });
   ScrollTrigger.batch(".reveal", {
     start: "top 88%",
     once: true,
-    onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: isPhone ? 0.8 : 1.1, ease: "expo.out", stagger: isPhone ? 0.06 : 0.1, overwrite: true }),
+    onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: isPhone ? 0.8 : 1.1, ease: "expo.out", stagger: isPhone ? 0.06 : 0.1, overwrite: true }),
+  });
+  // keyboard users can tab to a card or link before it has scrolled far enough to reveal: show it right away
+  document.addEventListener("focusin", (e) => {
+    const el = e.target.closest(".reveal");
+    if (el && +gsap.getProperty(el, "opacity") < 1) gsap.to(el, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", overwrite: true });
   });
 
   // Stagger the clip strips and phone in the transform section
@@ -404,15 +414,16 @@ function setupNav() {
     if (open) {
       menu.hidden = false;
       lenis && lenis.stop();
-      gsap.fromTo(menu, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 });
-      gsap.fromTo(menu.querySelectorAll("a"), { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.7, ease: "expo.out" });
+      // opacity only (the hidden attribute handles visibility), so the links can take focus while fading in
+      gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+      gsap.fromTo(menu.querySelectorAll("a"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.7, ease: "expo.out" });
       releaseFocus = trapFocus(() => [toggle, ...menu.querySelectorAll("a")]);
       menu.querySelector("a").focus({ preventScroll: true });
     } else {
       releaseFocus && releaseFocus();
       releaseFocus = null;
       lenis && lenis.start();
-      gsap.to(menu, { autoAlpha: 0, duration: 0.3, onComplete: () => (menu.hidden = true) });
+      gsap.to(menu, { opacity: 0, duration: 0.3, onComplete: () => (menu.hidden = true) });
     }
   };
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
@@ -579,7 +590,8 @@ function setupWork() {
     document.querySelectorAll(".card video").forEach((v) => v.pause());
     box.hidden = false;
     lenis && lenis.stop();
-    gsap.fromTo(box, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "power2.out" });
+    // opacity only (the hidden attribute handles visibility), so the close button can take focus right away
+    gsap.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
     gsap.fromTo(".player", { scale: 0.94, y: 24 }, { scale: 1, y: 0, duration: 0.7, ease: "expo.out", clearProps: "transform" });
     player.load(src);
     releaseFocus = trapFocus(() => [...box.querySelectorAll("button, [tabindex='0']")]);
@@ -589,7 +601,7 @@ function setupWork() {
     releaseFocus && releaseFocus();
     releaseFocus = null;
     gsap.to(".player", { scale: 0.96, y: 12, duration: 0.3, ease: "power2.in", clearProps: "transform" });
-    gsap.to(box, { autoAlpha: 0, duration: 0.3, ease: "power2.in", onComplete: () => { box.hidden = true; player.unload(); } });
+    gsap.to(box, { opacity: 0, duration: 0.3, ease: "power2.in", onComplete: () => { box.hidden = true; player.unload(); } });
     lenis && lenis.start();
     lastFocus && lastFocus.focus();
   };
@@ -634,9 +646,24 @@ function setupFloat() {
 }
 
 /* ---------- Boot ---------- */
+// Fallback when the animation code can't run: drop the loader and show everything as-is
+function unlockPage() {
+  document.querySelector(".loader")?.remove();
+  document.body.classList.remove("is-loading");
+  document.documentElement.classList.add("no-js"); // undoes the hidden starting state of .reveal
+  lenis && lenis.start();
+}
+
 async function boot() {
   setupContact();
   setupTabTitle();
+  if (!hasGsap) {
+    layoutHero();
+    setupGlowVideo();
+    window.addEventListener("resize", relayoutHero);
+    unlockPage();
+    return;
+  }
   setupLenis();
   lenis && lenis.stop();
   window.scrollTo(0, 0);
@@ -673,4 +700,7 @@ async function boot() {
   window.addEventListener("resize", relayoutHero);
 }
 
-boot();
+boot().catch((err) => {
+  unlockPage();
+  throw err;
+});

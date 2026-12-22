@@ -25,6 +25,8 @@ python -m http.server 5500
 ## Security
 
 - No backend, database, forms, cookies or analytics. Fonts (`assets/fonts`, OFL) and GSAP/Lenis (`assets/vendor`) are self-hosted, so the page makes no third-party requests.
+- Licences for the bundled third-party files sit next to them: `assets/fonts/LICENSE-*.txt` (SIL OFL 1.1), `assets/vendor/LICENSE-lenis.txt` (MIT), `assets/vendor/LICENSE-gsap.txt` (GreenSock standard licence). The vendor files are unmodified npm releases.
+- If JavaScript is off or the animation libraries fail to load, the loader is skipped and the page shows as static content.
 - Security headers (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) live in `vercel.json` and, for Netlify/Cloudflare Pages, in `_headers`. If you add a third-party script, font or embed, extend the CSP there.
 
 Built and maintained by [Avision Digital](https://avisiondigital.com)

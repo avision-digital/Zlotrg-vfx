@@ -267,7 +267,8 @@
     </section>
 
     <!-- Raw -> Edited -->
-    <section class="transform" aria-label="From raw footage to edited content">
+    <section class="transform" aria-labelledby="transform-title">
+      <h2 id="transform-title" class="sr-only">From raw footage to edited content</h2>
       <div class="container transform__grid">
         <div class="transform__card transform__card--raw reveal">
           <div class="transform__media">
@@ -310,7 +311,7 @@
 
         <!-- To add a project: copy a card, set data-video (MP4, 720p, faststart) and data-poster -->
         <div class="work__grid">
-          <article class="card reveal" role="button" data-video="assets/work/raw-and-edited.mp4" data-poster="assets/work/raw-and-edited.jpg" tabindex="0" data-cursor="play" aria-label="Play: Raw vs. edited">
+          <div class="card reveal" role="button" data-video="assets/work/raw-and-edited.mp4" data-poster="assets/work/raw-and-edited.jpg" tabindex="0" data-cursor="play" aria-label="Play: Raw vs. edited">
             <div class="card__media"><video muted loop playsinline preload="none" poster="assets/work/raw-and-edited.jpg"></video><div class="card__ph"></div></div>
             <div class="card__body">
               <p class="card__meta">Talking head · Before / after</p>
@@ -318,9 +319,9 @@
               <p>The same take side by side: a plain recording turned into a short with color, animated captions, sound design and tighter pacing.</p>
               <ul class="tags"><li>Color</li><li>Captions</li><li>Sound design</li></ul>
             </div>
-          </article>
+          </div>
 
-          <article class="card reveal" role="button" data-video="assets/work/short-form.mp4" data-poster="assets/work/short-form.jpg" tabindex="0" data-cursor="play" aria-label="Play: Short-form edit">
+          <div class="card reveal" role="button" data-video="assets/work/short-form.mp4" data-poster="assets/work/short-form.jpg" tabindex="0" data-cursor="play" aria-label="Play: Short-form edit">
             <div class="card__media"><video muted loop playsinline preload="none" poster="assets/work/short-form.jpg"></video><div class="card__ph"></div></div>
             <div class="card__body">
               <p class="card__meta">Creator · Reels / TikTok</p>
@@ -328,7 +329,7 @@
               <p>A talking-head short cut tight, with on-screen highlights and captions that keep the viewer watching to the last second.</p>
               <ul class="tags"><li>Hook</li><li>Captions</li><li>Pacing</li></ul>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -392,7 +393,7 @@
         <span>zlotrg<em>vfx</em></span>
       </a>
       <p>Video editing for creators · Available worldwide</p>
-      <p>&copy; <span class="js-year">2026</span> zlotrgvfx. All rights reserved.</p>
+      <p>&copy; <span class="js-year">2026</span> zlotrgvfx. All rights reserved. · <a href="/privacy.html" class="footer__link" data-cursor="hover">Privacy</a></p>
       <p class="footer__credit">Built and maintained by <a href="https://avisiondigital.com" target="_blank" rel="noopener" data-cursor="hover"><span>Avision Digital</span><img src="assets/img/avision-digital-logo.webp" alt="" width="22" height="18" loading="lazy" decoding="async"></a></p>
     </div>
   </footer>

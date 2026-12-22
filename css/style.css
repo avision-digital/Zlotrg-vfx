@@ -53,6 +53,8 @@ body {
 body.is-loading { overflow: hidden; }
 img, video, canvas, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
+/* text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.03em; line-height: 1.02; }
 p { margin: 0; }
@@ -458,6 +460,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer__credit img { width: 22px; height: auto; position: relative; top: -2px; filter: brightness(0) invert(1); opacity: 1; transition: opacity 0.3s, transform 0.5s var(--ease-out); }
 .footer__credit span { background: linear-gradient(var(--purple), var(--purple)) left bottom / 0 1px no-repeat; transition: background-size 0.4s var(--ease-out); }
 @media (hover: hover) { .footer__credit a:hover { color: #fff; } }
+.footer__link { color: var(--fg-muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); transition: color 0.3s, text-decoration-color 0.3s; }
+@media (hover: hover) { .footer__link:hover { color: var(--fg); text-decoration-color: var(--purple); } }
 @media (hover: hover) { .footer__credit a:hover img { opacity: 1; transform: rotate(-8deg) scale(1.08); } }
 @media (hover: hover) { .footer__credit a:hover span { background-size: 100% 1px; } }
 @media (max-width: 860px) {
